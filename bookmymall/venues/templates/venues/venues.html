@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Venues - Your Wedding, Your Way</title>
+</head>
+<body>
+    <h2>Available Venues</h2>
+    <ul>
+        {% for venue in venues %}
+            <li>{{ venue.name }} - {{ venue.city }}</li>
+        {% empty %}
+            <li>No venues available</li>
+        {% endfor %}
+    </ul>
+    <a href="{% url 'home' %}">Back to Home</a>
+</body>
+</html>

@@ -1,0 +1,384 @@
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(to right, #f8f9fa, #e3f2fd);
+    color: #333;
+}
+
+/* Header */
+h1 {
+    text-align: center;
+    color: #2c3e50;
+    margin-top: 40px;
+    font-size: 2.2rem;
+}
+
+/* Form Card */
+form {
+    width: 450px;
+    margin: 40px auto;
+    padding: 25px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    transition: transform 0.2s ease-in-out;
+}
+
+form:hover {
+    transform: scale(1.02);
+}
+
+/* Labels */
+label {
+    display: block;
+    margin: 12px 0 6px;
+    font-weight: bold;
+    color: #555;
+}
+
+/* Inputs */
+input[type="text"],
+input[type="date"] {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 18px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+/* Button */
+button {
+    width: 100%;
+    padding: 12px;
+    background: #ff4081;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+button:hover {
+    background: #e91e63;
+}
+/* Results Page */
+.results-container {
+    width: 80%;
+    margin: 30px auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+/* Venue Card */
+.venue-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+    transition: transform 0.2s ease-in-out;
+}
+
+.venue-card:hover {
+    transform: translateY(-5px);
+}
+
+.venue-card h3 {
+    margin: 0 0 10px;
+    color: #2c3e50;
+}
+
+.venue-card p {
+    margin: 5px 0;
+    color: #666;
+}
+/* Hero Banner */
+.hero {
+    height: 800px;
+    background: url("../images/wedding-banner2.jpeg") no-repeat center center;
+    background-size: cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.4); /* dark overlay for readability */
+}
+
+.hero-text {
+    position: relative;
+    color: #fff;
+    text-align: center;
+    z-index: 1;
+}
+
+.hero-text h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    font-family: 'Georgia', serif;
+}
+
+.hero-text p {
+    font-size: 1.2rem;
+    font-style: italic;
+}
+/* Navbar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #070E75;
+    padding: 15px 40px;
+    color: rgb(243, 37, 150);
+    font-family:Georgia, 'Times New Roman', Times, serif;
+    font-style: italic;
+    font-size: large;
+}
+
+.navbar .logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.navbar .nav-links {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+.navbar .nav-links li a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.navbar .nav-links li a:hover {
+    color: #ff4081;
+}
+.navbar .nav-links li:last-child a {
+    background: #ff4081;
+    padding: 8px 15px;
+    border-radius: 5px;
+    color: white;
+    font-weight: bold;
+    transition: background 0.3s ease;
+}
+
+.navbar .nav-links li:last-child a:hover {
+    background: #e91e63;
+}
+
+/* Hero Banner */
+.hero {
+    height: 600px;
+    background: url("../images/wedding-banner3.jpeg") no-repeat center center;
+    background-size: cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.4); /* overlay */
+}
+
+.hero-text {
+    position: relative;
+    color: #fff;
+    text-align: center;
+    z-index: 1;
+}
+
+.hero-text h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    font-family: 'Georgia', serif;
+    color:#070E75;
+}
+
+.hero-text p {
+    font-size: 1.2rem;
+    font-style: italic;
+    color:#ff4081;
+}
+.search-card {
+    width: 450px;
+    margin: 40px auto;
+    padding: 30px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    text-align: center;
+}
+
+.search-card h2 {
+    margin-bottom: 20px;
+    color: #2c3e50;
+}
+
+.login-prompt {
+    margin-top: 15px;
+    font-size: 14px;
+    color: #555;
+}
+.login-prompt a {
+    color: #ff4081;
+    font-weight: bold;
+    text-decoration: none;
+}
+.login-prompt a:hover {
+    text-decoration: underline;
+}
+
+
+/* Footer */
+footer {
+    background: #070E75;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    margin-top: 40px;
+}
+.login-card {
+    width: 400px;
+    margin: 60px auto;
+    padding: 30px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    text-align: center;
+}
+
+.login-card h2 {
+    margin-bottom: 20px;
+    color: #2c3e50;
+}
+
+.login-card form {
+    text-align: left;
+}
+
+.login-card button {
+    width: 100%;
+    padding: 12px;
+    background: #ff4081;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.login-card button:hover {
+    background: #e91e63;
+}
+
+.register-prompt {
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+.social-login {
+    margin-top: 20px;
+}
+
+.google-btn {
+    display: inline-block;
+    background: #db4437;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.google-btn:hover {
+    background: #c23321;
+}
+.register-card {
+    width: 400px;
+    margin: 60px auto;
+    padding: 30px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    text-align: center;
+}
+
+.register-card h2 {
+    margin-bottom: 20px;
+    color: #2c3e50;
+}
+
+.register-card form {
+    text-align: left;
+}
+
+.register-card button {
+    width: 100%;
+    padding: 12px;
+    background: #ff4081;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.register-card button:hover {
+    background: #e91e63;
+}
+
+.login-prompt {
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+.social-login {
+    margin-top: 20px;
+}
+
+.google-btn {
+    display: inline-block;
+    background: #db4437;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.google-btn:hover {
+    background: #c23321;
+}
+.nav-links a {
+    padding: 8px 14px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background 0.3s ease;
+}
+
+.nav-links a:hover {
+    background: #ff4081;
+    color: white;
+}

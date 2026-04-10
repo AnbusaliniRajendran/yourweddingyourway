@@ -1,0 +1,58 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Your Wedding, Your Way</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+    <div class="logo">Your Wedding, Your Way</div>
+    <ul class="nav-links">
+        <li><a href="{% url 'home' %}">Home</a></li>
+        <li><a href="{% url 'venues' %}">Venues</a></li>
+        <li><a href="{% url 'services' %}">Services</a></li>
+        <li><a href="{% url 'contact' %}">Contact</a></li>
+
+        {% if user.is_authenticated %}
+            <li><a href="{% url 'logout' %}">Logout</a></li>
+        {% else %}
+            <li><a href="{% url 'login' %}">Login</a></li>
+            <li><a href="{% url 'register' %}">Register</a></li>
+        {% endif %}
+    </ul>
+</nav>
+    <!-- Banner / Hero Section -->
+    <div class="hero">
+        <div class="hero-text">
+            <h1>Plan Your Dream Wedding</h1>
+            <p>India's Largest Wedding Venue Booking Platform</p>
+        </div>
+    </div>
+
+    <!-- Search Form -->
+    <div class="search-card">
+    <h2>Find Your Perfect Venue</h2>
+    <form method="GET" action="{% url 'search' %}">
+        <label>Wedding City:</label>
+        <input type="text" name="city" placeholder="Enter city">
+        
+        <label>Wedding Date:</label>
+        <input type="date" name="date">
+        
+        <button type="submit">Find Venues</button>
+    </form>
+    <p class="login-prompt">
+        Please <a href="{% url 'login' %}">login</a> to continue
+    </p>
+</div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Your Wedding, Your Way | Designed with ❤️ for your special day</p>
+    </footer>
+
+</body>
+</html>

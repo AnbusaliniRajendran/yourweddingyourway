@@ -1,0 +1,47 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register - Your Wedding, Your Way</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">Your Wedding, Your Way</div>
+        <ul class="nav-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/search/">Venues</a></li>
+            <li><a href="#">Services</a></li>
+            <li><a href="#">Contact</a></li>
+            <li><a href="{% url 'login' %}">Login</a></li>
+        </ul>
+    </nav>
+
+    <!-- Register Card -->
+    <div class="register-card">
+        <h2>Create Your Account</h2>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">Register</button>
+        </form>
+
+        <p class="login-prompt">
+            Already have an account? <a href="{% url 'login' %}">Login</a>
+        </p>
+
+        <div class="social-login">
+            <p>Or register with:</p>
+            <a href="/accounts/google/login/" class="google-btn">Sign up with Gmail</a>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Your Wedding, Your Way | Designed with ❤️ for your special day</p>
+    </footer>
+
+</body>
+</html>

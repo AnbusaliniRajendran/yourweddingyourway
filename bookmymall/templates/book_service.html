@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Book {{ service.name }}</title>
+</head>
+<body>
+    <h2>Book {{ service.name }}</h2>
+
+    <form method="post">
+        {% csrf_token %}
+        <label>Service Date:</label>
+        <input type="date" name="date" required>
+
+        <label>Notes:</label>
+        <textarea name="notes"></textarea>
+
+        <button type="submit">Confirm Booking</button>
+    </form>
+
+    <a href="{% url 'services' %}">Back to Services</a>
+</body>
+</html>

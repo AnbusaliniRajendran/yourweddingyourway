@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Search Results</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <h2 style="text-align:center;">Available Venues for {{ date }}</h2>
+    <div class="results-container">
+        {% if venues %}
+            {% for venue in venues %}
+                <div class="venue-card">
+                    <h3>{{ venue.name }}</h3>
+                    <p>Location: {{ venue.locality }}, {{ venue.city }}</p>
+                    <p>Capacity: {{ venue.capacity }}</p>
+                    <p>Price Range: {{ venue.price_range }}</p>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p style="text-align:center;">No venues found for {{ city }}.</p>
+        {% endif %}
+    </div>
+</body>
+</html>

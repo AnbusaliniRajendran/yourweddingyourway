@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Venues</title>
+    <style>
+        .venue-card {
+            border: 1px solid #ccc;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+        }
+        .venue-card h3 {
+            margin: 0;
+            color: #333;
+        }
+        .venue-card p {
+            margin: 5px 0;
+        }
+        .venue-card a {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 6px 12px;
+            background: #ff4081;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+        }
+        .venue-card a:hover {
+            background: #e73370;
+        }
+    </style>
+</head>
+<body>
+    {% if date %}
+        <h2>Venues available on {{ date }}</h2>
+    {% else %}
+        <h2>All Venues</h2>
+    {% endif %}
+
+<div class="venue-list">
+    {% for venue in venues %}
+        <div class="venue-card">
+            <h3>{{ venue.name }}</h3>
+            <p><strong>City:</strong> {{ venue.city }}</p>
+            <p><strong>Locality:</strong> {{ venue.locality }}</p>
+            <p><strong>Type:</strong> {{ venue.venue_type }}</p>
+            <p><strong>Capacity:</strong> {{ venue.capacity }} guests</p>
+            <p><strong>Price Range:</strong> {{ venue.price_range }}</p>
+            <p><strong>Description:</strong> {{ venue.description }}</p>
+
+            <!-- Show all images -->
+            <div class="venue-images">
+                {% for img in venue.images.all %}
+                    <img src="{{ img.image.url }}" alt="{{ venue.name }}" width="200">
+                {% endfor %}
+            </div>
+
+            <a href="{% url 'book_venue' venue.id %}?date={{ date }}">Book Now</a>
+        </div>
+    {% empty %}
+        <p>No venues available</p>
+    {% endfor %}
+</div>
+
+
+
+    <a href="{% url 'home' %}">Back to Home</a>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Book Venue</title>
+</head>
+<body>
+    <h2>Book {{ venue.name }}</h2>
+    <p>City: {{ venue.city }}</p>
+
+    <form method="post">
+        {% csrf_token %}
+        <label>Wedding Date:</label>
+        <input type="date" name="date" value="{{ date }}">
+
+        <label>Your Name:</label>
+        <input type="text" name="name">
+
+        <label>Contact Email:</label>
+        <input type="email" name="email">
+
+        <button type="submit">Confirm Booking</button>
+    </form>
+
+    <a href="{% url 'venues' %}">Back to Venues</a>
+</body>
+</html>
